@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Result Page</title>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center py-5">
+    <div class="text-center p-4 rounded-2 form-container shadow-sm" style="max-width: 600px; width: 100%;">
+        <p class="fw-bold fs-4 mb-4">Your Quiz Result</p>
+
+        <!-- Score Circle -->
+        <div class="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3 score-circle">
+            <span class="fw-bold fs-3">{{ result.right }}/{{ result.total }}</span>
+        </div>
+
+        <p class="text-center mb-4">Nice work! Here's how you performed:</p>
+
+        <!-- Stats Boxes -->
+        <div class="row text-center g-2 mb-4">
+            <div class="col">
+                <div class="p-3 rounded d-flex align-items-center justify-content-center stat-box stat-right">
+                    {{ result.right }} Right
+                </div>
+            </div>
+            <div class="col">
+                <div class="p-3 rounded d-flex align-items-center justify-content-center stat-box stat-wrong">
+                    {{ result.wrong }} Wrong
+                </div>
+            </div>
+            <div class="col">
+                <div class="p-3 rounded d-flex align-items-center justify-content-center stat-box stat-notanswered">
+                    {{ result.not_answered }} Not Answered
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Answers -->
+        <h5 class="mt-4 mb-3">Detailed Answers</h5>
+        <div class="list-group text-start">
+            {% for answer in detailed_answers %}
+            <div class="list-group-item answer-item rounded mb-2">
+                <strong>Q: {{ answer.question }}</strong><br>
+                Your Answer: {{ answer.user_answer|default:"Not Answered" }}<br>
+                Correct Answer: {{ answer.correct_answer }}<br>
+                Status:
+                <span
+                    class="{% if answer.status == 'Right' %}text-success{% elif answer.status == 'Wrong' %}text-danger{% else %}text-secondary{% endif %}">
+                    {{ answer.status }}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="d-grid gap-2 mt-4">
+            <a href="/" class="btn btn-primary rounded-pill">Go Home</a>
+            <a href="/quiz" class="btn btn-outline-secondary rounded-pill">Try Again</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

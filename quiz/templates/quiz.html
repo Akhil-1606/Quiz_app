@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+<title>Quiz Page</title>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-3 center-section">
+  <div class="mx-auto mt-3 p-4 rounded form-container">
+
+    <!-- Progress bar -->
+    <div class="mb-3">
+      <div class="progress">
+        <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+      </div>
+      <small id="progressText" class="text-muted">0 / 0</small>
+    </div>
+
+    <div id="questions-wrapper">
+      {% for q in question %}
+      <div class="question-block" style="display:none;">
+        <p class="fw-bold mb-4">{{ q.question }}</p>
+
+        <div class="d-grid gap-2 mb-4">
+          <button class="btn btn-outline-primary text-start rounded-pill opt">{{ q.option1 }}</button>
+          <button class="btn btn-outline-primary text-start rounded-pill opt">{{ q.option2 }}</button>
+          <button class="btn btn-outline-primary text-start rounded-pill opt">{{ q.option3 }}</button>
+          <button class="btn btn-outline-primary text-start rounded-pill opt">{{ q.option4 }}</button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <button class="btn btn-secondary rounded-pill" id="prevBtn">Previous</button>
+      <span id="timer" class="rounded-pill p-2 border border-primary bg-light text-dark fw-bold">5:00</span>
+      <button class="btn btn-secondary rounded-pill" id="nextBtn">Next</button>
+      <button class="btn btn-secondary rounded-pill" id="submitBtn" style="display:none;">Submit</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- JS -->
+<script src="{% static 'quiz.js' %}"></script>
+<script src="{% static 'timer.js' %}"></script>
+{% endblock %}

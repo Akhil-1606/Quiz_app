@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+<title>Register | Quiz App</title>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="mx-auto mt-5 shadow p-4 rounded form-container">
+    <h1 class="text-center mb-4">Register</h1>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" placeholder="Enter username">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" placeholder="Enter email">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password1" class="form-control" placeholder="Enter password" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" name="password2" class="form-control" placeholder="Enter password" required>
+      </div>
+
+      <p id="password-error" class="text-danger text-center mt-2">
+        {% if messages %}
+        {% for msg in messages %}
+        {{ msg }}
+        {% endfor %}
+        {% endif %}
+      </p>
+
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+
+      <p class="text-center mt-2">
+        Already have an account?
+        <a href="{% url 'login' %}" class="ps-2 text-decoration-none">Login</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="{% static 'validation.js' %}"></script>
+
+
+{% endblock %}
